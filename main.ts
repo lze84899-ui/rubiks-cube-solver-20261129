@@ -316,8 +316,8 @@ function solveBestState(st, budget, capLen, maxDepth) {
   return best;
 }
 function solveCube(st) {
-  let best = solveBestState(st, 10000000, 99, 13);
-  if (best.sol && best.len > 18) {
+  let best = solveBestState(st, 12000000, 99, 13);
+  if (best.sol && best.len > 17) {
     const inv = solveBestState(inverseState(st), 2000000, best.len, 13);
     if (inv.sol) {
       const seq = invertMoves(inv.sol);
@@ -328,6 +328,10 @@ function solveCube(st) {
     if (inv.sol) best = { len: inv.sol.length, sol: invertMoves(inv.sol) };
   }
   if (!best.sol) best = solveBestState(st, 3000000, 99, 14);
+  if (!best.sol) {
+    const inv2 = solveBestState(inverseState(st), 3000000, 99, 14);
+    if (inv2.sol) best = { len: inv2.sol.length, sol: invertMoves(inv2.sol) };
+  }
   return best.sol;
 }
 
